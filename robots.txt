@@ -1,0 +1,9 @@
+User-agent: *
+Allow: /
+
+# Disallow test files
+Disallow: /LIFFtest.html
+Disallow: /success.html
+
+# Sitemap
+Sitemap: https://prolin99.github.io/sitemap.xml
