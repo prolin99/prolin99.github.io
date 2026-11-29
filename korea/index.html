@@ -1,0 +1,204 @@
+<!DOCTYPE html>
+<html lang="zh-Hant">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>韓語 40 音互動學習筆記 — 點讀發音・發音圖示・圖像快速記憶法</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Noto+Sans+KR:wght@500;700;800&family=Noto+Sans+TC:wght@400;500;700;800&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="css/styles.css" />
+</head>
+<body>
+  <!-- 頂部導覽列 -->
+  <header class="site-header">
+    <div class="header-inner">
+      <div class="brand" id="brandHome" role="button" tabindex="0">
+        <div class="brand-badge">한글</div>
+        <div class="brand-text">
+          <h1>韓語 40 音學習筆記</h1>
+          <p>點按發音・嘴型圖解・圖像快速記憶</p>
+        </div>
+      </div>
+
+      <nav class="main-nav" aria-label="主要學習分頁">
+        <button class="nav-btn active" data-tab="chart">
+          <span class="nav-icon">🔤</span>40 音互動表
+        </button>
+        <button class="nav-btn" data-tab="matrix">
+          <span class="nav-icon">📊</span>40 音拼音總表
+        </button>
+        <button class="nav-btn" data-tab="words">
+          <span class="nav-icon">📖</span>簡單韓文字
+        </button>
+        <button class="nav-btn" data-tab="combiner">
+          <span class="nav-icon">🧩</span>子母音拼字機
+        </button>
+        <button class="nav-btn" data-tab="tips">
+          <span class="nav-icon">💡</span>初學 5 大重點
+        </button>
+      </nav>
+
+      <div class="header-tools">
+        <div class="speed-toggle" role="group" aria-label="語速切換">
+          <button class="speed-btn active" data-speed="1">1.0x</button>
+          <button class="speed-btn" data-speed="0.72">0.7x 慢</button>
+        </div>
+        <div class="progress-pill" title="已標記熟記的 40 音數量">
+          <span class="progress-dot"></span>
+          <span>熟記 <strong id="masteredCount">0</strong> / 40</span>
+        </div>
+      </div>
+    </div>
+  </header>
+
+  <main class="page-container">
+    <!-- ==================== 分頁 1：40 音互動表 ==================== -->
+    <section id="tab-chart" class="tab-section active">
+      <div class="section-banner">
+        <div>
+          <h2>韓語 40 音完整點讀表</h2>
+          <p>點擊任一字母即可立即聽發音，並在右側查看<strong>發音嘴型／口腔圖示</strong>、<strong>圖像快速記憶法</strong>與範例單字。</p>
+        </div>
+        <div class="filter-bar" id="soundFilterBar" role="tablist">
+          <button class="filter-pill active" data-filter="all">全部 40 音</button>
+          <button class="filter-pill pill-bv" data-filter="basic_vowel">基本母音 (10)</button>
+          <button class="filter-pill pill-cv" data-filter="compound_vowel">複合母音 (11)</button>
+          <button class="filter-pill pill-bc" data-filter="basic_consonant">基本子音 (14)</button>
+          <button class="filter-pill pill-dc" data-filter="double_consonant">雙子音 (5)</button>
+        </div>
+      </div>
+
+      <div class="dual-pane">
+        <!-- 左欄：40 音互動總表 -->
+        <div class="chart-column" id="soundChartContainer"></div>
+
+        <!-- 右欄：固定學習詳情面板（桌機側欄 / 手機底部抽屜） -->
+        <aside class="detail-column" id="detailDrawer" aria-label="音節學習詳情">
+          <div class="drawer-backdrop" id="drawerBackdrop"></div>
+          <div class="detail-card" id="soundDetailPanel"></div>
+        </aside>
+      </div>
+    </section>
+
+    <!-- ==================== 分頁 2：40 音拼音總表 (399 字) ==================== -->
+    <section id="tab-matrix" class="tab-section">
+      <div class="section-banner">
+        <div>
+          <h2>韓文字母拼音總表（19 子音 × 21 母音 ＝ 399 字）</h2>
+          <p>點擊表中任意一格立即發音！也可點擊<strong>左側子音</strong>或<strong>上方母音</strong>表頭聽單音，或使用「連讀整列」一口氣跟讀。</p>
+        </div>
+        <div class="matrix-controls">
+          <div class="filter-bar" id="matrixFilterBar" role="tablist">
+            <button class="filter-pill active" data-mfilter="all">完整 21 母音 (399字)</button>
+            <button class="filter-pill" data-mfilter="basic">基本母音 (10欄)</button>
+            <button class="filter-pill" data-mfilter="compound">複合母音 (11欄)</button>
+          </div>
+          <button class="action-btn-secondary matrix-rom-toggle" id="matrixRomanToggle">顯示羅馬拼音</button>
+        </div>
+      </div>
+
+      <!-- 即時朗讀狀態列 -->
+      <div class="matrix-now-bar" id="matrixNowBar"></div>
+
+      <!-- 399 字互動總表容器 -->
+      <div class="matrix-card">
+        <div class="matrix-scroll" id="matrixTableContainer"></div>
+      </div>
+    </section>
+
+    <!-- ==================== 分頁 2：簡單韓文字實戰 ==================== -->
+    <section id="tab-words" class="tab-section">
+      <div class="section-banner">
+        <div>
+          <h2>24 個入門簡單韓文字實戰</h2>
+          <p>把剛學會的子音與母音立刻組合成真實單字！點擊整張卡片聽自然唸法，或點擊下方<strong>積木方塊</strong>逐字跟讀。</p>
+        </div>
+        <div class="filter-bar" id="wordThemeBar" role="tablist">
+          <button class="filter-pill active" data-theme="all">全部 (24)</button>
+          <button class="filter-pill" data-theme="daily">🌱 生活日常</button>
+          <button class="filter-pill" data-theme="food">🍜 美食飲品</button>
+          <button class="filter-pill" data-theme="travel">✈️ 旅遊必備</button>
+          <button class="filter-pill" data-theme="drama">✨ 問候＆韓劇</button>
+        </div>
+      </div>
+
+      <div class="legend-strip">
+        <span class="legend-item"><i class="dot dot-c"></i>子音（字首）</span>
+        <span class="legend-item"><i class="dot dot-v"></i>母音</span>
+        <span class="legend-item"><i class="dot dot-f"></i>收尾音（字底）</span>
+      </div>
+
+      <div class="words-grid" id="starterWordsGrid"></div>
+    </section>
+
+    <!-- ==================== 分頁 3：子母音拼字機 (399 字) ==================== -->
+    <section id="tab-combiner" class="tab-section">
+      <div class="section-banner">
+        <div>
+          <h2>子母音即時拼字機（19 子音 × 21 母音 ＝ 399 字）</h2>
+          <p>自由挑選一個子音＋一個母音，直接看懂韓文「左右拼／上下拼」的方塊字組合原理並即時聽發音！</p>
+        </div>
+        <button class="action-btn-secondary" id="randomCombineBtn">🎲 隨機拼一個字</button>
+      </div>
+
+      <div class="combiner-workspace">
+        <!-- 合成結果舞台 -->
+        <div class="combiner-stage" id="combinerStage"></div>
+
+        <!-- 選擇器區 -->
+        <div class="combiner-pickers">
+          <div class="picker-group">
+            <div class="picker-header">
+              <h3>① 選擇子音（14 基本 ＋ 5 雙子音）</h3>
+              <span class="picker-hint">藍色＝字首子音</span>
+            </div>
+            <div class="picker-grid" id="combinerConsonants"></div>
+          </div>
+
+          <div class="picker-group">
+            <div class="picker-header">
+              <h3>② 選擇母音（10 基本 ＋ 11 複合母音）</h3>
+              <span class="picker-hint">橘色＝母音</span>
+            </div>
+            <div class="picker-grid" id="combinerVowels"></div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ==================== 分頁 4：初學必知 5 大重點 ==================== -->
+    <section id="tab-tips" class="tab-section">
+      <div class="section-banner">
+        <div>
+          <h2>韓文初學必知 5 大重點 ＆ 易混淆音對照</h2>
+          <p>掌握這 5 個底層規律，背 40 音事半功倍！點選任一範例膠囊即可直接聽發音對比。</p>
+        </div>
+      </div>
+
+      <div class="tips-grid" id="beginnerTipsGrid"></div>
+
+      <!-- 三兄弟發音對比專區 -->
+      <div class="trio-section">
+        <div class="trio-header">
+          <h3>🔥 必練對比：平音 vs 送氣音 vs 雙子音「三兄弟」</h3>
+          <p>從左到右依序點按試聽，感受「自然輕柔 → 大力吹氣 → 用力憋氣不吹風」的差異！</p>
+        </div>
+        <div class="trio-table" id="trioCompareTable"></div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <p>韓語 40 音互動學習筆記・專為繁體中文初學者設計・支援 40 音原生 MP3 音檔與即時拼讀發音</p>
+  </footer>
+
+  <!-- 模組化資料與腳本（零建置架構，本機直接開啟 index.html 亦可順暢運行） -->
+  <script src="js/data-sounds.js"></script>
+  <script src="js/data-words.js"></script>
+  <script src="js/svg-articulation.js"></script>
+  <script src="js/svg-mnemonics.js"></script>
+  <script src="js/audio-engine.js"></script>
+  <script src="js/app.js"></script>
+</body>
+</html>

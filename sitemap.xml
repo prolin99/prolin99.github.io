@@ -51,4 +51,12 @@
     <changefreq>monthly</changefreq>
     <priority>0.8</priority>
   </url>
+
+  <!-- 韓語 40 音互動學習筆記 -->
+  <url>
+    <loc>https://prolin99.github.io/korea/</loc>
+    <lastmod>2026-11-29</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.8</priority>
+  </url>
 </urlset>

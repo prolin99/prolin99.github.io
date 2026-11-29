@@ -4,7 +4,7 @@
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <title>Prolin99 | 數位專案與資源導航</title>
-  <meta name="description" content="Prolin99 的 GitHub 個人網站，包含政府採購法測驗系統、注音與英打指法練習、LibRust 現代化單機圖書管理系統、簡繁轉換與教學資源。">
+  <meta name="description" content="Prolin99 的 GitHub 個人網站，包含政府採購法測驗系統、注音與英打指法練習、韓語 40 音互動學習、LibRust 現代化單機圖書管理系統、簡繁轉換與教學資源。">
   
   <!-- Favicon icon -->
   <link rel="icon" href="data:image/svg+xml,<svg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220%22%20%220%22%20100%20100%22><text y=%22.9em%22 font-size=%2290%22>⚡</text></svg>">
@@ -246,6 +246,7 @@
             收錄 <span class="text-cyan-400 font-medium">政府採購法測驗題庫</span>、
             <span class="text-brand-400 font-medium">注音符號指法練習</span>、
             <span class="text-indigo-400 font-medium">英打練習</span>、
+            <span class="text-pink-400 font-medium">韓語 40 音互動學習</span>、
             <span class="text-emerald-400 font-medium">簡繁雙向轉換器</span>、
             <span class="text-orange-400 font-medium">LibRust 圖書管理系統</span> 與 Scratch 學習資源。
             隨時隨地，即開即用！
@@ -454,7 +455,45 @@
             </div>
           </div>
 
-          <!-- Card 5: LibRust 現代化單機圖書管理系統 -->
+          <!-- Card 5: 韓語 40 音互動學習筆記 -->
+          <div class="project-item glass-card rounded-2xl p-6 flex flex-col justify-between group" data-category="tool" data-keywords="韓語 韓文 40音 四十音 發音 拼音總表 399字 圖像記憶 嘴型 子母音 korea hangul">
+            <div>
+              <div class="flex items-start justify-between mb-4">
+                <div class="w-14 h-14 rounded-xl bg-gradient-to-br from-pink-500/20 to-rose-500/20 border border-pink-500/30 flex items-center justify-center text-pink-400 text-2xl font-bold group-hover:scale-110 transition-transform">
+                  한
+                </div>
+                <div class="flex flex-col items-end gap-1">
+                  <span class="px-2.5 py-1 rounded-md text-[11px] font-mono font-semibold bg-pink-500/10 text-pink-400 border border-pink-500/20">
+                    /korea/
+                  </span>
+                  <span class="text-[10px] text-pink-400 font-mono"><i class="fa-solid fa-circle text-[8px] mr-1"></i>原生 MP3 點讀</span>
+                </div>
+              </div>
+
+              <h3 class="text-xl font-bold text-white group-hover:text-pink-400 transition-colors flex items-center gap-2">
+                韓語 40 音互動學習筆記
+              </h3>
+              
+              <p class="text-slate-300 text-sm mt-3 leading-relaxed">
+                專為零基礎設計的韓語 40 音學習網站。提供互動點讀表、嘴型／口腔發音圖示、圖像快速記憶法、399 字拼音總表、簡單韓文字拆解與子母音拼字機。
+              </p>
+
+              <div class="flex flex-wrap gap-1.5 mt-4">
+                <span class="px-2 py-0.5 rounded text-xs bg-white/5 text-slate-300 font-mono">40 音＋399 總表</span>
+                <span class="px-2 py-0.5 rounded text-xs bg-white/5 text-slate-300 font-mono">嘴型與圖像記憶</span>
+                <span class="px-2 py-0.5 rounded text-xs bg-white/5 text-slate-300 font-mono">子母音拼字機</span>
+              </div>
+            </div>
+
+            <div class="pt-6 mt-6 border-t border-white/5">
+              <a href="./korea/" class="w-full py-2.5 px-4 rounded-xl bg-gradient-to-r from-pink-500 to-rose-500 hover:from-pink-400 hover:to-rose-400 text-white font-bold text-xs flex items-center justify-center gap-1.5 shadow-md shadow-pink-500/20 transition">
+                <span>開始學韓語 40 音</span>
+                <i class="fa-solid fa-arrow-right text-[11px]"></i>
+              </a>
+            </div>
+          </div>
+
+          <!-- Card 6: LibRust 現代化單機圖書管理系統 -->
           <div class="project-item glass-card rounded-2xl p-6 flex flex-col justify-between group" data-category="tool" data-keywords="librust 圖書管理系統 圖書館 rust 借書 還書 條碼 isbn 書目 書籍 管理 閱讀 axum sqlite 綠色 免安裝">
             <div>
               <div class="flex items-start justify-between mb-4">
@@ -560,7 +599,7 @@
             </div>
 
             <!-- Branch Grid -->
-            <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-4 pt-2">
+            <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-5 gap-4 pt-2">
               
               <!-- /exam/ -->
               <div class="p-4 rounded-xl bg-dark-700/60 border border-white/5 hover:border-amber-400/40 transition">
@@ -629,6 +668,24 @@
                 <p class="text-xs text-slate-400 mb-3">專業級簡繁文字雙向互轉與詞彙轉換</p>
                 <div class="space-y-1.5 text-xs">
                   <a href="./zh-convert/index.html" class="flex items-center justify-between p-1.5 rounded hover:bg-white/5 text-slate-200 hover:text-cyan-400 transition">
+                    <span>📄 index.html</span>
+                    <i class="fa-solid fa-arrow-up-right-from-square text-[10px]"></i>
+                  </a>
+                </div>
+              </div>
+
+              <!-- /korea/ -->
+              <div class="p-4 rounded-xl bg-dark-700/60 border border-white/5 hover:border-pink-400/40 transition">
+                <div class="flex items-center justify-between text-pink-400 font-semibold mb-2">
+                  <span class="flex items-center gap-2">
+                    <i class="fa-solid fa-folder"></i>
+                    <span>/korea/</span>
+                  </span>
+                  <span class="text-[10px] px-1.5 py-0.5 rounded bg-pink-400/10">韓語</span>
+                </div>
+                <p class="text-xs text-slate-400 mb-3">韓語 40 音發音圖示、圖像記憶與 399 字總表</p>
+                <div class="space-y-1.5 text-xs">
+                  <a href="./korea/index.html" class="flex items-center justify-between p-1.5 rounded hover:bg-white/5 text-slate-200 hover:text-cyan-400 transition">
                     <span>📄 index.html</span>
                     <i class="fa-solid fa-arrow-up-right-from-square text-[10px]"></i>
                   </a>
@@ -733,6 +790,7 @@
             <a href="./pbm/" class="hover:text-white transition">注音練習</a>
             <a href="./abcType/" class="hover:text-white transition">英打練習</a>
             <a href="./zh-convert/" class="hover:text-white transition">簡繁轉換</a>
+            <a href="./korea/" class="hover:text-white transition">韓語 40 音</a>
             <a href="https://github.com/prolin99/librust/" target="_blank" rel="noopener noreferrer" class="hover:text-white transition flex items-center gap-1.5"><i class="fa-brands fa-github text-[11px]"></i>LibRust 圖書管理</a>
           </div>
 
